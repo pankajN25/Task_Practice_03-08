@@ -1,2 +1,313 @@
-/* Task 3 styles — this file is yours. Add your CSS here.
-   Prefix your class names with "t3-" so they never clash with other tasks. */
+.t3-app {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f5f7fa;
+}
+
+.t3-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.t3-title {
+  text-align: center;
+  color: #1f2937;
+  margin-bottom: 30px;
+  font-size: 36px;
+}
+
+/* Form */
+
+.t3-form {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.t3-form-group {
+  margin-bottom: 18px;
+}
+
+.t3-form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.t3-form-group input,
+.t3-form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background: #ffffff;
+}
+
+.t3-form-group input:focus,
+.t3-form-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Errors */
+
+.t3-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Add button */
+
+.t3-add-button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.t3-add-button:hover {
+  background: #1d4ed8;
+}
+
+/* Summary */
+
+.t3-summary {
+  margin-bottom: 25px;
+}
+
+.t3-total-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.t3-total-card span {
+  color: #6b7280;
+  font-size: 18px;
+}
+
+.t3-total-card strong {
+  color: #111827;
+  font-size: 28px;
+}
+
+/* Category */
+
+.t3-category-summary {
+  margin-top: 25px;
+}
+
+.t3-category-summary h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #374151;
+}
+
+.t3-category-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(150px, 1fr)
+  );
+  gap: 12px;
+}
+
+.t3-category-card {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.t3-category-card span {
+  display: block;
+  color: #6b7280;
+  margin-bottom: 7px;
+}
+
+.t3-category-card strong {
+  display: block;
+  font-size: 20px;
+  color: #111827;
+}
+
+.t3-category-card small {
+  display: block;
+  margin-top: 5px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Filter */
+
+.t3-filter {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.t3-filter-button {
+  padding: 9px 17px;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.t3-filter-button:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.t3-filter-button.t3-active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* Expense list */
+
+.t3-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Expense item */
+
+.t3-expense-item {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #e5e7eb;
+  transition: 0.2s ease;
+}
+
+.t3-expense-item:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Highest expense */
+
+.t3-expense-item.t3-highest {
+  background: #fff7ed;
+  border: 2px solid #f59e0b;
+}
+
+/* Expense information */
+
+.t3-expense-info h3 {
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.t3-expense-info p {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.t3-category {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Right side */
+
+.t3-expense-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.t3-expense-right strong {
+  font-size: 20px;
+  color: #111827;
+  white-space: nowrap;
+}
+
+/* Delete */
+
+.t3-delete-button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 7px;
+  background: #fee2e2;
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.t3-delete-button:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* Empty */
+
+.t3-empty {
+  background: white;
+  padding: 35px;
+  text-align: center;
+  border-radius: 12px;
+  color: #6b7280;
+  font-size: 17px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .t3-app {
+    padding: 25px 12px;
+  }
+
+  .t3-title {
+    font-size: 30px;
+  }
+
+  .t3-total-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .t3-expense-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .t3-expense-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
