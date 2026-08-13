@@ -1,2 +1,346 @@
-/* Task 5 styles - this file is yours. Add your CSS here.
-   Prefix your class names with "t5-" so they never clash with other tasks. */
+.t5-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 30px 20px 50px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+}
+
+.t5-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.t5-title {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+.t5-subtitle {
+  margin: 0;
+  color: #666;
+}
+
+/* FORM */
+
+.t5-form-section {
+  margin-bottom: 25px;
+  padding: 22px;
+  background: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.t5-form-section h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+.t5-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.t5-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.t5-form-group label,
+.t5-filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.t5-form-group input,
+.t5-form-group textarea,
+.t5-form-group select,
+.t5-filter-group input,
+.t5-filter-group select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: white;
+  outline: none;
+}
+
+.t5-form-group input,
+.t5-form-group select,
+.t5-filter-group input,
+.t5-filter-group select {
+  height: 42px;
+}
+
+.t5-form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.t5-form-group input:focus,
+.t5-form-group textarea:focus,
+.t5-form-group select:focus,
+.t5-filter-group input:focus,
+.t5-filter-group select:focus {
+  border-color: #555;
+}
+
+.t5-form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.t5-character-count {
+  margin: 0;
+  text-align: right;
+  color: #777;
+  font-size: 12px;
+}
+
+.t5-error {
+  margin: 0;
+  color: #d00000;
+  font-size: 13px;
+}
+
+.t5-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.t5-primary-button,
+.t5-secondary-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.t5-primary-button {
+  background: #222;
+  color: white;
+}
+
+.t5-primary-button:hover {
+  background: #444;
+}
+
+.t5-secondary-button {
+  background: #ddd;
+  color: #222;
+}
+
+/* FILTERS */
+
+.t5-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.t5-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* BOARD */
+
+.t5-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.t5-column {
+  min-width: 0;
+  min-height: 400px;
+  padding: 15px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.t5-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.t5-column-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.t5-column-count {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.t5-column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.t5-empty-column {
+  margin: 30px 0;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+/* TASK CARD */
+
+.t5-task-card {
+  padding: 15px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.t5-task-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.t5-task-card-header h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.t5-priority {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.t5-priority-low {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.t5-priority-medium {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.t5-priority-high {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.t5-task-description {
+  margin: 0 0 12px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.t5-task-due,
+.t5-task-status {
+  margin: 7px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.t5-task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.t5-action-button,
+.t5-edit-button,
+.t5-delete-button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.t5-action-button:hover:not(:disabled),
+.t5-edit-button:hover {
+  background: #f0f0f0;
+}
+
+.t5-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.t5-delete-button {
+  color: #c62828;
+  border-color: #e0b0b0;
+}
+
+.t5-delete-button:hover {
+  background: #ffebee;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .t5-board {
+    grid-template-columns: 1fr;
+  }
+
+  .t5-column {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .t5-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .t5-form-row {
+    flex-direction: column;
+  }
+
+  .t5-title {
+    font-size: 26px;
+  }
+
+  .t5-container {
+    padding: 20px 12px 40px;
+  }
+}

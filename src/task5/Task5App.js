@@ -1,83 +1,279 @@
+import { useState } from 'react';
 import './task5.css';
 
-// =============================================================================
-// TASK 5 - KANBAN TASK BOARD
-// =============================================================================
-//
-// WHAT YOU ARE BUILDING
-// A small Kanban board where interns can add tasks, move them through columns,
-// edit/delete them, search, filter by priority, and see accurate counts.
-//
-// The lesson in this task is updating nested state without mutation. One task
-// moves between Todo, In Progress, and Done, while the same single source of
-// truth stays correct.
-//
-// -----------------------------------------------------------------------------
-// THE 12 RULES THAT MUST WORK
-// -----------------------------------------------------------------------------
-//   FORM
-//   1. Add a new task with title, description, priority, and due date.
-//   2. All inputs are controlled and kept in one useState object.
-//   3. Validate manually: title min 3 chars, priority required, due date
-//      required and cannot be before today.
-//
-//   BOARD
-//   4. Show three columns: Todo, In Progress, Done.
-//   5. New tasks always start in Todo.
-//   6. Each task card shows title, description, priority, due date, and status.
-//   7. Each card has Move Left / Move Right buttons. Disable buttons at the ends.
-//   8. Each card has Delete and Edit buttons.
-//
-//   EDITING
-//   9. Edit loads the task back into the form, updates that task, and does not
-//      create a duplicate.
-//
-//   SEARCH AND FILTERS
-//   10. Search by title or description, case-insensitive.
-//   11. Filter by priority: All / Low / Medium / High.
-//   12. Column counts must match the visible filtered tasks, not the raw total.
-//
-// -----------------------------------------------------------------------------
-// STATE RULE
-// -----------------------------------------------------------------------------
-// Store tasks as one array in Task5App.js. Do not store separate todoTasks,
-// progressTasks, and doneTasks arrays. Columns are calculated from the one array.
-//
-// -----------------------------------------------------------------------------
-// HOW TO SPLIT YOUR CODE (create these files in this folder)
-// -----------------------------------------------------------------------------
-//   Task5App.js       <- THIS FILE. tasks, filters, edit state live here
-//     |
-//     |-- TaskForm.js       <- add/edit form + validation
-//     |-- BoardFilters.js   <- search box + priority filter
-//     |-- KanbanBoard.js    <- renders the three columns
-//           |
-//           |-- KanbanColumn.js  <- one column
-//                 |
-//                 |-- TaskCard.js     <- one task card + buttons
-//
-// -----------------------------------------------------------------------------
-// RULES
-// -----------------------------------------------------------------------------
-//   - No new npm packages.
-//   - Only edit files inside src/task5/
-//   - Do NOT edit src/App.js, src/App.css, or anyone else's folder.
-//   - Function components with hooks only.
-//   - Prefix all CSS class names with t5-
-//   - Full details and your PR checklist are in README.md in this folder.
-//
-// =============================================================================
-//
-// START HERE: delete the placeholder below and build the real thing.
+import TaskForm from './TaskForm';
+import BoardFilters from './BoardFilters';
+import KanbanBoard from './KanbanBoard';
+
+const EMPTY_FORM = {
+  title: '',
+  description: '',
+  priority: '',
+  dueDate: '',
+};
 
 function Task5App() {
+  // ============================================================
+  // MAIN STATE
+  // ============================================================
+
+  const [tasks, setTasks] = useState([]);
+
+  const [form, setForm] = useState(EMPTY_FORM);
+
+  const [errors, setErrors] = useState({});
+
+  const [search, setSearch] = useState('');
+
+  const [priorityFilter, setPriorityFilter] =
+    useState('all');
+
+  const [editingTaskId, setEditingTaskId] =
+    useState(null);
+
+  // ============================================================
+  // VALIDATION
+  // ============================================================
+
+  const validate = () => {
+    const newErrors = {};
+
+    // Title validation
+    if (!form.title.trim()) {
+      newErrors.title = 'Title is required.';
+    } else if (form.title.trim().length < 3) {
+      newErrors.title =
+        'Title must be at least 3 characters.';
+    }
+
+    // Description validation
+    if (form.description.length > 150) {
+      newErrors.description =
+        'Description cannot exceed 150 characters.';
+    }
+
+    // Priority validation
+    if (!form.priority) {
+      newErrors.priority =
+        'Priority is required.';
+    }
+
+    // Due date validation
+    if (!form.dueDate) {
+      newErrors.dueDate =
+        'Due date is required.';
+    } else {
+      const today = new Date();
+
+      const year = today.getFullYear();
+
+      const month = String(
+        today.getMonth() + 1
+      ).padStart(2, '0');
+
+      const day = String(
+        today.getDate()
+      ).padStart(2, '0');
+
+      const todayString =
+        `${year}-${month}-${day}`;
+
+      if (form.dueDate < todayString) {
+        newErrors.dueDate =
+          'Due date cannot be before today.';
+      }
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  // ============================================================
+  // ADD / UPDATE TASK
+  // ============================================================
+
+  const handleSubmit = () => {
+    const isValid = validate();
+
+    if (!isValid) {
+      return;
+    }
+
+    // EDIT EXISTING TASK
+    if (editingTaskId !== null) {
+      setTasks((currentTasks) =>
+        currentTasks.map((task) =>
+          task.id === editingTaskId
+            ? {
+              ...task,
+              title: form.title.trim(),
+              description: form.description,
+              priority: form.priority,
+              dueDate: form.dueDate,
+            }
+            : task
+        )
+      );
+
+      setEditingTaskId(null);
+    }
+
+    // ADD NEW TASK
+    else {
+      const newTask = {
+        id: Date.now(),
+        title: form.title.trim(),
+        description: form.description,
+        priority: form.priority,
+        dueDate: form.dueDate,
+        status: 'todo',
+      };
+
+      setTasks((currentTasks) => [
+        ...currentTasks,
+        newTask,
+      ]);
+    }
+
+    // Clear form after successful submit
+    setForm(EMPTY_FORM);
+    setErrors({});
+  };
+
+  // ============================================================
+  // EDIT
+  // ============================================================
+
+  const handleEdit = (task) => {
+    setForm({
+      title: task.title,
+      description: task.description,
+      priority: task.priority,
+      dueDate: task.dueDate,
+    });
+
+    setEditingTaskId(task.id);
+
+    setErrors({});
+  };
+
+  // ============================================================
+  // CANCEL EDIT
+  // ============================================================
+
+  const handleCancelEdit = () => {
+    setEditingTaskId(null);
+
+    setForm(EMPTY_FORM);
+
+    setErrors({});
+  };
+
+  // ============================================================
+  // DELETE
+  // ============================================================
+
+  const handleDelete = (taskId) => {
+    setTasks((currentTasks) =>
+      currentTasks.filter(
+        (task) => task.id !== taskId
+      )
+    );
+
+    // If deleting the task currently being edited
+    if (editingTaskId === taskId) {
+      setEditingTaskId(null);
+
+      setForm(EMPTY_FORM);
+
+      setErrors({});
+    }
+  };
+
+  // ============================================================
+  // MOVE TASK
+  // ============================================================
+
+  const handleMove = (taskId, direction) => {
+    const statuses = [
+      'todo',
+      'in-progress',
+      'done',
+    ];
+
+    setTasks((currentTasks) =>
+      currentTasks.map((task) => {
+        // Keep other tasks unchanged
+        if (task.id !== taskId) {
+          return task;
+        }
+
+        const currentIndex =
+          statuses.indexOf(task.status);
+
+        const newIndex =
+          direction === 'right'
+            ? currentIndex + 1
+            : currentIndex - 1;
+
+        // Cannot move beyond first/last column
+        if (
+          newIndex < 0 ||
+          newIndex >= statuses.length
+        ) {
+          return task;
+        }
+
+        // Create new object instead of mutating state
+        return {
+          ...task,
+          status: statuses[newIndex],
+        };
+      })
+    );
+  };
+
+  // ============================================================
+  // UI
+  // ============================================================
+
   return (
-    <div className="task-placeholder">
-      <h2>Task 5 - Kanban Task Board</h2>
-      <p>
-        Start building in <code>src/task5/Task5App.js</code>
-      </p>
-      <p>Read README.md in this folder for the full requirements.</p>
+    <div className="t5-container">
+      <header className="t5-header">
+        <h1 className="t5-title">
+          Kanban Task Board
+        </h1>
+
+        <p className="t5-subtitle">
+          Manage your tasks from Todo to Done.
+        </p>
+      </header>
+
+      <TaskForm
+        form={form}
+        setForm={setForm}
+        errors={errors}
+        onSubmit={handleSubmit}
+        isEditing={editingTaskId !== null}
+        onCancelEdit={handleCancelEdit}
+      />
+
+      <BoardFilters
+        search={search}
+        setSearch={setSearch}
+        priorityFilter={priorityFilter}
+        setPriorityFilter={setPriorityFilter}
+      />
+
+      <KanbanBoard
+        tasks={tasks}
+        search={search}
+        priorityFilter={priorityFilter}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+        onMove={handleMove}
+      />
     </div>
   );
 }
