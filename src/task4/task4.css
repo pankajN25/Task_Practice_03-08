@@ -1,2 +1,341 @@
-/* Task 4 styles — this file is yours. Add your CSS here.
-   Prefix your class names with "t4-" so they never clash with other tasks. */
+/* ============================================================
+   TASK 4 - PRODUCT CATALOG
+   All class names start with t4-
+   ============================================================ */
+
+.t4-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px 50px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.t4-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.t4-title {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: #222;
+}
+
+.t4-subtitle {
+  margin: 0;
+  color: #666;
+  font-size: 15px;
+}
+
+/* ============================================================
+   FILTER BAR
+   ============================================================ */
+
+.t4-filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #f7f7f7;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+}
+
+.t4-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.t4-filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.t4-filter-group input,
+.t4-filter-group select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.t4-filter-group input:focus,
+.t4-filter-group select:focus {
+  border-color: #555;
+}
+
+/* ============================================================
+   RESULTS INFO
+   ============================================================ */
+
+.t4-results-info {
+  margin: 20px 0;
+  color: #555;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   PRODUCT GRID
+   ============================================================ */
+
+.t4-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ============================================================
+   PRODUCT CARD
+   ============================================================ */
+
+.t4-product-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.t4-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.t4-image-wrapper {
+  width: 100%;
+  height: 200px;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.t4-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.t4-product-content {
+  padding: 15px;
+}
+
+.t4-product-title {
+  margin: 0 0 7px;
+  font-size: 17px;
+  color: #222;
+  line-height: 1.3;
+}
+
+.t4-product-category {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #777;
+  text-transform: capitalize;
+}
+
+.t4-product-description {
+  margin: 0 0 15px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.t4-product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.t4-product-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}
+
+.t4-product-rating {
+  font-size: 14px;
+  color: #555;
+  font-weight: 600;
+}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+
+.t4-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.t4-page-numbers {
+  display: flex;
+  gap: 6px;
+}
+
+.t4-page-button,
+.t4-page-number {
+  min-width: 40px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.t4-page-button:hover:not(:disabled),
+.t4-page-number:hover {
+  background: #f0f0f0;
+}
+
+.t4-page-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.t4-active-page {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.t4-empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  border: 1px dashed #ccc;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.t4-empty-state h2 {
+  margin: 0 0 10px;
+  color: #333;
+  font-size: 22px;
+}
+
+.t4-empty-state p {
+  margin: 0 0 20px;
+  color: #777;
+}
+
+.t4-clear-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #222;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.t4-clear-button:hover {
+  background: #444;
+}
+
+/* ============================================================
+   LOADING / ERROR
+   ============================================================ */
+
+.t4-status {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.t4-status h2 {
+  margin-bottom: 8px;
+}
+
+.t4-status p {
+  color: #666;
+}
+
+.t4-error {
+  color: #b00020;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1000px) {
+  .t4-product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .t4-filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .t4-search-group {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .t4-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .t4-filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .t4-search-group {
+    grid-column: auto;
+  }
+
+  .t4-pagination {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .t4-container {
+    padding: 20px 12px 40px;
+  }
+
+  .t4-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .t4-title {
+    font-size: 26px;
+  }
+
+  .t4-page-numbers {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
