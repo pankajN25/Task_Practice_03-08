@@ -6,6 +6,7 @@ function Task1App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* <Route path="/" element={<FeedbackForm />} /> */}
         <Route path="/" element={<FeedbackForm />} />
         <Route path="/feedbacklist" element={<FeedbackList />} />
       </Routes>

@@ -1,8 +1,8 @@
-# React Practice Tasks — Intern Onboarding
+# React Practice Tasks - Intern Onboarding
 
 Welcome! Read this file fully before writing any code.
 
-## Setup (do this first)
+## Setup
 
 ```bash
 git clone <REPO_URL>
@@ -11,142 +11,149 @@ npm install
 npm start
 ```
 
-The app runs at http://localhost:3000
+The app runs at http://localhost:3000.
 
-You will see a **task switcher** at the top of the page. Click your task's tab to
-see your work. Ignore the other tab — that belongs to the other intern.
+You will see a **task switcher** at the top of the page. Click your task's tab
+to see your work. Ignore the other tasks; each intern must work only inside
+their assigned folder.
 
 ## Which task is mine?
 
 | Intern | Task | Branch | Your folder |
 |---|---|---|---|
-| Intern A | Task 1 — Student Feedback Form | `task-1-feedback-form` | `src/task1/` |
-| Intern B | Task 2 — GitHub User Search | `task-2-user-search` | `src/task2/` |
+| Intern A | Task 1 - Student Feedback Form | `task-1-feedback-form` | `src/task1/` |
+| Intern B | Task 2 - GitHub User Search | `task-2-user-search` | `src/task2/` |
+| Intern C | Task 3 - Expense Tracker | `task-3-expense-tracker` | `src/task3/` |
+| Intern D | Task 4 - Product Catalog | `task-4-product-catalog` | `src/task4/` |
+| Intern E | Task 5 - Kanban Task Board | `task-5-kanban-board` | `src/task5/` |
+| Intern F | Task 6 - Quiz App with Timer and Review | `task-6-quiz-app` | `src/task6/` |
 
-## Ground rules (important — read carefully)
+## Ground Rules
 
 1. Create your own branch before coding:
+
    ```bash
    git checkout -b task-1-feedback-form     # Intern A
    git checkout -b task-2-user-search       # Intern B
+   git checkout -b task-3-expense-tracker   # Intern C
+   git checkout -b task-4-product-catalog   # Intern D
+   git checkout -b task-5-kanban-board      # Intern E
+   git checkout -b task-6-quiz-app          # Intern F
    ```
-2. **Only edit files inside your own folder** (`src/task1/` or `src/task2/`).
-   Do NOT edit `src/App.js`, `src/App.css`, or the other person's folder.
-   This is what keeps you two from getting merge conflicts.
-3. Commit in small steps with clear messages. Not one giant commit at the end.
-4. Push your branch and open a **Pull Request** into `master`. Do not merge it yourself.
-5. In the PR description write: what you built, anything incomplete, how long it took.
-6. `npm start` must run with **no console errors and no warnings**.
 
-## Do not
+2. Only edit files inside your own task folder.
+3. Do not edit `src/App.js`, `src/App.css`, `package.json`, or another intern's folder.
+4. Do not install any new npm packages.
+5. Use function components and hooks only. No class components.
+6. Keep inputs controlled with `value` and `onChange`.
+7. Do not mutate state directly.
+8. Do not use array index as a `key` in lists.
+9. Commit in small steps with clear messages.
+10. Push your branch and open a Pull Request into `master`. Do not merge it yourself.
+11. In the PR description write what you built, anything incomplete, and how long it took.
+12. `npm start` must run with no console errors and no warnings.
 
-- Do not install any new npm packages (no axios, no bootstrap, no MUI, no router).
-  Plain React + CSS only.
-- Do not use class components. Function components + hooks only.
-- Do not use array index as a `key` in lists.
-- Do not mutate state directly (`state.push(...)` is wrong — build a new array).
+## Task Summary
 
----
+Each folder has its own `README.md` with full requirements, structure, hints,
+bonus work, and checklist. Read the folder README before coding.
 
-# Task 1 — Student Feedback Form
+### Task 1 - Student Feedback Form
 
-**Branch:** `task-1-feedback-form` · **Folder:** `src/task1/`
+**Folder:** `src/task1/`
 
-## Goal
-Build a controlled form with validation and a list of submitted entries.
+Build a controlled feedback form with validation, submitted feedback cards,
+delete support, an empty state, and a live total count.
 
-## Form fields
+Required components:
 
-| Field | Type | Validation |
-|---|---|---|
-| Full Name | text | Required, min 3 characters |
-| Email | text | Required, must contain `@` and a `.` |
-| Course | dropdown | Required, one of: React, Node, Python |
-| Rating | select 1–5 | Required |
-| Comments | textarea | Optional, max 200 chars (show a live counter) |
+- `FeedbackForm.js`
+- `FeedbackList.js`
+- `FeedbackCard.js`
 
-## Requirements
+### Task 2 - GitHub User Search
 
-1. All inputs must be **controlled** (`value` + `onChange`, one `useState` object for form data).
-2. On submit, validate. If invalid, show red error text **under each failing field** and do not submit.
-3. If valid, add the entry to the list and clear the form.
-4. Show submitted entries below the form as cards: name, email, course, rating as ★ stars, comments.
-5. Each card has a **Delete** button that removes only that entry.
-6. Empty list shows: "No feedback submitted yet."
-7. Show a live count: "Total feedback: N".
+**Folder:** `src/task2/`
 
-## Structure
-Build at least these three components inside `src/task1/`:
-- `FeedbackForm.js` — the form and its validation
-- `FeedbackList.js` — maps over the entries
-- `FeedbackCard.js` — one entry + delete button
+Build a GitHub profile search dashboard using `fetch`, with loading, error,
+success, profile card, top repositories, and sorting.
 
-Pass data down with props, and pass a delete callback down as a prop.
+Required components:
 
-## Bonus (optional)
-- Save entries to `localStorage` so they survive a page refresh.
-- Filter buttons: All / React / Node / Python.
+- `SearchBar.js`
+- `UserCard.js`
+- `RepoList.js`
 
----
+### Task 3 - Expense Tracker
 
-# Task 2 — GitHub User Search Dashboard
+**Folder:** `src/task3/`
 
-**Branch:** `task-2-user-search` · **Folder:** `src/task2/`
+Build an expense tracker with validation, totals, category breakdown, filters,
+delete support, empty states, and highest-expense highlighting.
 
-## Goal
-Fetch from a public API and correctly handle loading, error, and empty states.
+Required components:
 
-## API (no key required)
+- `ExpenseForm.js`
+- `ExpenseSummary.js`
+- `ExpenseFilter.js`
+- `ExpenseList.js`
+- `ExpenseItem.js`
 
-```
-https://api.github.com/users/{username}
-https://api.github.com/users/{username}/repos?per_page=100
-```
+### Task 4 - Product Catalog
 
-## Requirements
+**Folder:** `src/task4/`
 
-**Search**
-1. Search input + Search button. Pressing Enter also searches.
-2. Empty input shows "Please enter a username" and does not call the API.
-3. Use `fetch` inside an async handler or `useEffect`.
+Build a product catalog from an API with loading/error/success states, debounced
+search, API-driven category filter, sorting, pagination, and clear filters.
 
-**All three states must be handled**
-- **Loading** — show "Loading..." and disable the search button.
-- **Error** — a 404 shows "User not found"; any other failure shows "Something went wrong. Try again."
-- **Success** — render the profile card.
+Required components:
 
-**Profile card**
-- Avatar image, name, `@login`, bio
-- Followers / Following / Public repos counts
-- "View on GitHub" link that opens in a new tab
+- `FilterBar.js`
+- `ProductGrid.js`
+- `ProductCard.js`
+- `Pagination.js`
 
-**Repository list**
-1. Fetch the user's repos and show the **top 5 by stars**.
-2. Each row: repo name (as a link), description, ⭐ star count, language.
-3. No repos shows: "This user has no public repositories."
-4. A sort toggle: by **Stars** ↔ by **Name** (A–Z).
+### Task 5 - Kanban Task Board
 
-**Also**
-- Never leave a stale error or the previous user's data on screen once a new search starts.
+**Folder:** `src/task5/`
 
-## Structure
-Build at least these three components inside `src/task2/`:
-- `SearchBar.js` — input + button
-- `UserCard.js` — the profile card
-- `RepoList.js` — the repo rows + sort toggle
+Build a Kanban board with add/edit/delete, three columns, move left/right,
+search, priority filter, visible column counts, and one source-of-truth task
+array.
 
-## Bonus (optional)
-- Debounce the search by 500ms so it fires as you type.
-- A "Recent searches" list of the last 5 usernames, clickable to search again.
+Required components:
 
----
+- `TaskForm.js`
+- `BoardFilters.js`
+- `KanbanBoard.js`
+- `KanbanColumn.js`
+- `TaskCard.js`
 
-## How you will be evaluated
+### Task 6 - Quiz App with Timer and Review
 
-- Correct state management (no direct mutation, controlled inputs)
-- Sensible component breakdown and prop flow
-- Loading / error / empty states actually handled
-- Clean, readable naming and formatting
-- Commit hygiene and a clear Pull Request
+**Folder:** `src/task6/`
 
-Good luck. Ask questions early rather than guessing.
+Build a local-data quiz app with setup filters, one-question-at-a-time flow,
+30 second timer, scoring, pass/fail result, review answers, and restart.
+
+Required files/components:
+
+- `questions.js`
+- `QuizSetup.js`
+- `QuizQuestion.js`
+- `QuizProgress.js`
+- `QuizResults.js`
+- `QuizReview.js`
+
+## Review Checklist
+
+- [ ] Work is inside the correct task folder
+- [ ] `package.json` is unchanged
+- [ ] Components are split as requested in the folder README
+- [ ] Props flow is clear
+- [ ] State is not mutated directly
+- [ ] Lists use stable IDs as keys
+- [ ] Loading/error/empty states are handled where required
+- [ ] Form validation is manual where required
+- [ ] CSS class names use the task prefix, for example `t5-` or `t6-`
+- [ ] `npm start` runs with no console errors or warnings
