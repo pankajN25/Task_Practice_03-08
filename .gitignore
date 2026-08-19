@@ -28,3 +28,8 @@ SOLUTION_TASK1.txt
 SOLUTION_TASK2.txt
 ROUND2_REVIEW_AND_TASKS.txt
 
+
+#docker file -----------------
+
+.dockerignore
+Dockerfile
